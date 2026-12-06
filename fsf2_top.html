@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: linear-gradient(rgba(5,7,12,.84), rgba(5,7,12,.93)), url('fsf2_bg.gif') center top / cover fixed no-repeat #05070c; color: #e8edf6; font-family: "Noto Sans JP", sans-serif; min-height: 100vh; }
+  body { background: linear-gradient(rgba(5,7,12,.60), rgba(5,7,12,.82)), url('fsf2_bg.gif') center top / cover fixed no-repeat #05070c; color: #e8edf6; font-family: "Noto Sans JP", sans-serif; min-height: 100vh; }
   header.site { position: sticky; top: 0; z-index: 100; background: rgba(5,5,5,.82); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.1); padding: 12px 24px; display: flex; align-items: center; gap: 14px; }
   header.site .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
   header.site .logo img { width: 40px; height: 40px; border-radius: 10px; }
@@ -23,14 +23,15 @@
   .gswitch a, .gswitch span { padding: 5px 13px; border-radius: 999px; font-size: 11px; font-weight: 900; color: #dbe4f2; text-decoration: none; }
   .gswitch .on { background: #2fbf8f; color: #04150e; }
   .wrap { max-width: 1400px; margin: 0 auto; padding: 26px 20px 56px; }
-  .hero { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: stretch; }
+  .hero { display: grid; grid-template-columns: 1fr 440px; gap: 24px; align-items: start; }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } header.site nav { display: none; } }
-  .brand { text-align: center; padding: 18px 0 4px; grid-column: 1 / -1; }
+  .brand { text-align: left; padding: 30px 10px 4px; align-self: center; }
   .brand img { width: 108px; height: 108px; border-radius: 24px; box-shadow: 0 14px 34px rgba(0,0,0,.55); }
-  .brand h1 { font-family: "Teko", sans-serif; font-size: 58px; letter-spacing: .05em; font-style: italic; line-height: 1; margin-top: 12px; }
+  .brand h1 { font-family: "Teko", sans-serif; font-size: 72px; letter-spacing: .05em; font-style: italic; line-height: .95; margin-top: 14px; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
   .brand h1 em { color: #2fbf8f; font-style: italic; }
   .brand p { color: #9aa7bd; margin-top: 6px; font-size: 15px; letter-spacing: .06em; }
   .col { display: flex; flex-direction: column; gap: 14px; }
+  .rail { display: flex; flex-direction: column; gap: 14px; }
   .tile { display: block; background: rgba(11,11,13,.85); border: 1px solid #22304d; border-radius: 16px; padding: 16px; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
   .tile:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,0,0,.5); }
   .tile .th { font-family: "Teko", sans-serif; font-size: 15px; letter-spacing: .22em; color: #9aa7bd; }
@@ -77,7 +78,17 @@
       <h1>FreeStyle <em>Football 2</em></h1>
       <p id="heroSub"></p>
     </div>
-    <div class="col">
+    <div class="rail">
+      <div class="glass">
+        <div class="ph" id="pickHead"></div>
+        <div class="selmode">SELECT MODE<small id="selectSub"></small></div>
+        <div class="tiles">
+          <a class="mode" style="--c:#22d3ee" href="fsf2.html"><div class="no">MODE 01</div><div class="mt">STATUS</div><div class="md" id="statusD"></div></a>
+          <a class="mode" style="--c:#ff4e00" href="fsf2_skills.html"><div class="no">MODE 02</div><div class="mt">SKILLS</div><div class="md" id="skillsD"></div></a>
+          <a class="mode" style="--c:#facc15" href="https://www.youtube.com/watch?v=oMENcXBg9-4" target="_blank" rel="noopener"><div class="no">MODE 03</div><div class="mt">VIDEO</div><div class="md" id="videoD2"></div></a>
+          <a class="mode" style="--c:#a78bfa" href="https://freestylefootball2.com/ja" target="_blank" rel="noopener"><div class="no">MODE 04</div><div class="mt">OFFICIAL</div><div class="md" id="offD2"></div></a>
+        </div>
+      </div>
       <a class="tile" href="https://www.youtube.com/watch?v=oMENcXBg9-4" target="_blank" rel="noopener">
         <div class="th">RECOMMENDED</div>
         <img class="thumb" src="https://i.ytimg.com/vi/oMENcXBg9-4/hqdefault.jpg" alt="FreeStyle Football 2 - Launch Trailer">
@@ -94,16 +105,6 @@
           <a href="https://www.youtube.com/@FreestyleFootball2" target="_blank" rel="noopener" id="offYt"></a>
           <a href="https://joycity.oqupie.com/portals/3205" target="_blank" rel="noopener" id="offSup"></a>
         </div>
-      </div>
-    </div>
-    <div class="glass">
-      <div class="ph" id="pickHead"></div>
-      <div class="selmode">SELECT MODE<small id="selectSub"></small></div>
-      <div class="tiles">
-        <a class="mode" style="--c:#22d3ee" href="fsf2.html"><div class="no">MODE 01</div><div class="mt">STATUS</div><div class="md" id="statusD"></div></a>
-        <a class="mode" style="--c:#ff4e00" href="fsf2_skills.html"><div class="no">MODE 02</div><div class="mt">SKILLS</div><div class="md" id="skillsD"></div></a>
-        <a class="mode" style="--c:#facc15" href="https://www.youtube.com/watch?v=oMENcXBg9-4" target="_blank" rel="noopener"><div class="no">MODE 03</div><div class="mt">VIDEO</div><div class="md" id="videoD2"></div></a>
-        <a class="mode" style="--c:#a78bfa" href="https://freestylefootball2.com/ja" target="_blank" rel="noopener"><div class="no">MODE 04</div><div class="mt">OFFICIAL</div><div class="md" id="offD2"></div></a>
       </div>
     </div>
   </div>
