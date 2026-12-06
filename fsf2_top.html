@@ -25,6 +25,9 @@
   .box:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,.5); }
   .box.s { border-top: 5px solid #22d3ee; }
   .box.k { border-top: 5px solid #ff4e00; }
+  .box.v { border-top: 5px solid #facc15; }
+  .box.v .bt { color: #facc15; }
+  .box img.thumb { width: 100%; border-radius: 10px; margin-bottom: 12px; display: block; }
   .box .bt { font-family: "Teko", sans-serif; font-size: 34px; letter-spacing: .08em; font-style: italic; }
   .box.s .bt { color: #22d3ee; }
   .box.k .bt { color: #ff7a33; }
@@ -50,13 +53,14 @@
   </div>
   <div class="boxes">
     <a class="box s" href="fsf2.html"><div class="bt">STATUS</div><div class="bt" id="statusT" style="font-family:'Noto Sans JP';font-size:20px;font-style:normal;letter-spacing:.02em;"></div><p id="statusD"></p><span class="go">→ OPEN</span></a>
+    <a class="box v" href="https://www.youtube.com/watch?v=oMENcXBg9-4" target="_blank" rel="noopener"><img class="thumb" src="https://i.ytimg.com/vi/oMENcXBg9-4/hqdefault.jpg" alt="FreeStyle Football 2 - Launch Trailer"><div class="bt">VIDEO</div><div class="bt" id="videoT" style="font-family:'Noto Sans JP';font-size:20px;font-style:normal;letter-spacing:.02em;"></div><p id="videoD"></p><span class="go">→ YouTube</span></a>
     <a class="box k" href="fsf2_skills.html"><div class="bt">SKILLS</div><div class="bt" id="skillsT" style="font-family:'Noto Sans JP';font-size:20px;font-style:normal;letter-spacing:.02em;"></div><p id="skillsD"></p><span class="go">→ OPEN</span></a>
   </div>
   <a class="back" href="index.html" id="back"></a>
   <footer id="foot"></footer>
 </div>
 <script>
-const I18N = {"ja": {"sub": "全11キャラのステータス＆スキルまとめ", "gameFs": "バスケット", "gameFb": "サッカー", "back": "← SRTguide トップ", "status": "ステータス", "statusD": "OVRと6つのステータス（シュート／最高速度／ドリブル／パス／パワー／ディフェンス）。ポジション絞り込みと並び替えができます。", "skills": "スキル", "skillsD": "フリースタイル（必殺技）・クラッチ（特性）・キームーブをキャラごとにまとめました。効果つき。", "fan": "※FreeStyle Football 2 の非公式ファンメイドページです。"}, "en": {"sub": "Stats & skills for all 11 characters", "gameFs": "BASKETBALL", "gameFb": "FOOTBALL", "back": "← SRTguide Top", "status": "STATUS", "statusD": "OVR and six stats (Shoot / Top Speed / Dribble / Pass / Power / Defense), with position filters and sorting.", "skills": "SKILLS", "skillsD": "Freestyle moves, Clutch traits and Key Moves for every character, with effects.", "fan": "* Unofficial fan-made page for FreeStyle Football 2."}, "ko": {"sub": "전 11캐릭터의 스테이터스 & 스킬 정리", "gameFs": "농구", "gameFb": "축구", "back": "← SRTguide 톱", "status": "스테이터스", "statusD": "OVR과 6가지 스테이터스(슈팅/최고속도/드리블/패스/파워/수비). 포지션 필터와 정렬이 가능합니다.", "skills": "스킬", "skillsD": "프리스타일(필살기)·클러치(특성)·키 무브를 캐릭터별로 정리했습니다. 효과 포함.", "fan": "※ FreeStyle Football 2 비공식 팬메이드 페이지입니다."}, "zh": {"sub": "全部11名角色的属性与技能汇总", "gameFs": "篮球", "gameFb": "足球", "back": "← SRTguide 首页", "status": "属性", "statusD": "OVR和6项属性（射门/最高速度/盘带/传球/力量/防守），支持按位置筛选和排序。", "skills": "技能", "skillsD": "按角色汇总自由式（必杀技）、关键特性（被动）和关键动作，附带效果说明。", "fan": "※ 本页面为 FreeStyle Football 2 的非官方粉丝自制页面。"}};
+const I18N = {"ja": {"sub": "全11キャラのステータス＆スキルまとめ", "gameFs": "バスケット", "gameFb": "サッカー", "back": "← SRTguide トップ", "status": "ステータス", "statusD": "OVRと6つのステータス（シュート／最高速度／ドリブル／パス／パワー／ディフェンス）。ポジション絞り込みと並び替えができます。", "skills": "スキル", "skillsD": "フリースタイル（必殺技）・クラッチ（特性）・キームーブをキャラごとにまとめました。効果つき。", "video": "動画", "videoD": "公式ローンチトレーラー（PlayStation公式チャンネル）", "fan": "※FreeStyle Football 2 の非公式ファンメイドページです。"}, "en": {"sub": "Stats & skills for all 11 characters", "gameFs": "BASKETBALL", "gameFb": "FOOTBALL", "back": "← SRTguide Top", "status": "STATUS", "statusD": "OVR and six stats (Shoot / Top Speed / Dribble / Pass / Power / Defense), with position filters and sorting.", "skills": "SKILLS", "skillsD": "Freestyle moves, Clutch traits and Key Moves for every character, with effects.", "video": "VIDEO", "videoD": "Official launch trailer (PlayStation channel)", "fan": "* Unofficial fan-made page for FreeStyle Football 2."}, "ko": {"sub": "전 11캐릭터의 스테이터스 & 스킬 정리", "gameFs": "농구", "gameFb": "축구", "back": "← SRTguide 톱", "status": "스테이터스", "statusD": "OVR과 6가지 스테이터스(슈팅/최고속도/드리블/패스/파워/수비). 포지션 필터와 정렬이 가능합니다.", "skills": "스킬", "skillsD": "프리스타일(필살기)·클러치(특성)·키 무브를 캐릭터별로 정리했습니다. 효과 포함.", "video": "영상", "videoD": "공식 런칭 트레일러 (PlayStation 공식 채널)", "fan": "※ FreeStyle Football 2 비공식 팬메이드 페이지입니다."}, "zh": {"sub": "全部11名角色的属性与技能汇总", "gameFs": "篮球", "gameFb": "足球", "back": "← SRTguide 首页", "status": "属性", "statusD": "OVR和6项属性（射门/最高速度/盘带/传球/力量/防守），支持按位置筛选和排序。", "skills": "技能", "skillsD": "按角色汇总自由式（必杀技）、关键特性（被动）和关键动作，附带效果说明。", "video": "视频", "videoD": "官方发售预告片（PlayStation官方频道）", "fan": "※ 本页面为 FreeStyle Football 2 的非官方粉丝自制页面。"}};
 let lang = 'ja';
 function render() {
   const L = I18N[lang];
@@ -68,6 +72,8 @@ function render() {
   document.getElementById('statusD').textContent = L.statusD;
   document.getElementById('skillsT').textContent = L.skills;
   document.getElementById('skillsD').textContent = L.skillsD;
+  document.getElementById('videoT').textContent = L.video;
+  document.getElementById('videoD').textContent = L.videoD;
   document.getElementById('foot').textContent = L.fan;
 }
 document.querySelectorAll('.lbtn').forEach(b => b.addEventListener('click', () => {
