@@ -83,6 +83,7 @@
   .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .avatar.noimg img{display:none}
   .pos-C{background:var(--c)} .pos-PF{background:var(--pf)} .pos-SF{background:var(--sf)} .pos-SG{background:var(--sg)} .pos-PG{background:var(--pg)} .pos-ALLPOS{background:#3f3f46}
+  .pos-PG-SG{background:linear-gradient(135deg,#7156a8 0 50%,#a34a6d 50% 100%)}
   .card .en{font-family:var(--font-d);font-weight:600;font-size:1.35rem;letter-spacing:.04em;line-height:1.1}
   .card .ja{font-size:.8rem;color:var(--muted)}
   .card .role{font-size:.8rem;line-height:1.45;color:#d1d5db}
@@ -97,6 +98,7 @@
   .posframe-PF{--frame:#ffe93d;--frameglow:rgba(255,233,61,.4)}
   .posframe-C{--frame:#a678ff;--frameglow:rgba(166,120,255,.5)}
   .posframe-ALLPOS{--frame:#ff4e00;--frameglow:rgba(255,78,0,.75)}
+  .posframe-PG-SG{--frame:#7f9aeb;--frameglow:rgba(127,154,235,.45)}
   .card[class*="posframe-"]{border-color:var(--frame);box-shadow:var(--shadow),0 0 16px var(--frameglow)}
   .card[class*="posframe-"]:hover{box-shadow:inset 4px 0 0 var(--frame),var(--shadow),0 0 24px var(--frameglow)}
   .card.posframe-ALLPOS{border:2px solid #ff4e00;box-shadow:var(--shadow),0 0 26px rgba(255,78,0,.65),0 0 56px rgba(255,78,0,.3)}
@@ -166,7 +168,7 @@
   <header class="hero">
     <p class="kicker">SRTGUIDE — CHARACTER &amp; STORY</p>
     <h1>キャラ紹介・相関図</h1>
-    <p class="lead">『3on3 FreeStyle』全<strong>61キャラ</strong>の紹介と関係性だけをまとめたページです。アイコンは公式キャラアートから切り取った顔になっています。<strong>カードをクリック</strong>すると、そのキャラの物語・プレイの特徴・関係するキャラが開きます。関係は根拠の強さで3段階に分けて表示しているので、「公式設定」と「共通点からの読み」を混同せずに楽しめます。スキルの効果を調べたいときは、<strong>別ページの「スキル一覧」</strong>へどうぞ（下のリンクから移動できます）。</p>
+    <p class="lead">『3on3 FreeStyle』全<strong>62キャラ</strong>の紹介と関係性だけをまとめたページです。アイコンは公式キャラアートから切り取った顔になっています。<strong>カードをクリック</strong>すると、そのキャラの物語・プレイの特徴・関係するキャラが開きます。関係は根拠の強さで3段階に分けて表示しているので、「公式設定」と「共通点からの読み」を混同せずに楽しめます。スキルの効果を調べたいときは、<strong>別ページの「スキル一覧」</strong>へどうぞ（下のリンクから移動できます）。</p>
     <div class="legend" aria-label="根拠レベルの凡例">
       <span class="badge b-official">公式に明記</span><span style="font-size:.85rem">紹介文・公式発表に直接書かれている関係</span>
       <span class="badge b-video">動画で確認</span><span style="font-size:.85rem">公式ティーザー／スポットライト動画の物語から分かる関係</span>
@@ -292,6 +294,7 @@ var CHARS = [
  ["jimmy","Jimmy","ジミー","C","Selfish Attacker／元ドラマー","London, UK","classic","ロンドンの元ドラマー。良いヘビーメタルを求めて渡米したが、自己主張の強い性格でバンド探しに苦労し、暇つぶしは冷えたビール片手のストリート観戦だった。ある日試合が膠着すると、我慢もためらいもなくコートに飛び込んだ。","止められないスキルで単独突破する攻撃型センター。"],
  ["deacon","Deacon","ディーコン","PF","Out of Control／元格闘家","アメリカ","classic","元格闘家で、汚いフィジカルファイトが得意。興奮しやすく、勝つためなら何でもする性格。有名なストリートコートを巡って実力を証明し相手を屈服させるのが流儀。今の目標は Fox Court を破壊し West Court の選手を征服すること。","ファウルプレイとリバウンドの守備型 PF。Fox Court とは敵対関係。"],
  ["jason","Jason","ジェイソン","SG","Flying J／スカウター","Berkeley, California","classic","高校時代の有望株だったが、重い怪我でプロの夢を諦めた。その悲劇の後スカウターになり、今もストリートコートで新しい才能を探し続けている。","驚異的なジャンプとダンクの攻撃型ガード。"],
+ ["nasha","Nasha","ナーシャ","PG/SG","（未確認）","（未確認）","solo","ささやきに耳を澄ませ。コートはもう彼女のものだ。（公式パッチノート ver. 1.1.225.1 のタグライン「Listen to the whisper. The court is already hers.」より）","PG／SG両対応のデュアルポジション。PGではフェイスアップ守備、SGではドライブとシュートで崩す。"],
  ["anpan2","__skip__","",  "","","","","",""]
 ];
 CHARS = CHARS.filter(function(c){return c[0]!=="anpan2";});
@@ -365,10 +368,11 @@ var GROUPS = {
 };
 var byId = {}; CHARS.forEach(function(c){ byId[c[0]]={id:c[0],en:c[1],ja:c[2],pos:c[3],nick:c[4],home:c[5],group:c[6],story:c[7],play:c[8]}; });
 function posLabel(p){ return p==="ALLPOS" ? "全ポジション" : p; }
-function posMatches(ch,filter){ return filter==="ALL"||ch.pos===filter||ch.pos==="ALLPOS"; }
+function posMatches(ch,filter){ return filter==="ALL"||ch.pos===filter||ch.pos==="ALLPOS"||ch.pos.split("/").indexOf(filter)!==-1; }
+function posClass(p){ return p.split("/").join("-"); }
 function rels(id){ var out=[]; EDGES.forEach(function(e){ if(e[0]===id) out.push({to:e[1],label:e[2],level:e[3],note:e[4]}); else if(e[1]===id) out.push({to:e[0],label:e[2],level:e[3],note:e[4]}); }); return out; }
 function initials(en){ var p=en.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean); if(p.length>=2) return (p[0][0]+p[1][0]).toUpperCase(); return en.slice(0,2).toUpperCase(); }
-function faceHTML(ch){ return '<span class="avatar pos-'+ch.pos+'"><span aria-hidden="true">'+initials(ch.en)+'</span><img src="assets/faces/'+ch.id+'.webp" alt="'+ch.en+' の顔（公式アート）" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\');this.remove();"></span>'; }
+function faceHTML(ch){ return '<span class="avatar pos-'+posClass(ch.pos)+'"><span aria-hidden="true">'+initials(ch.en)+'</span><img src="assets/faces/'+ch.id+'.webp" alt="'+ch.en+' の顔（公式アート）" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\');this.remove();"></span>'; }
 function faceImg(ch){ return '<img class="nface" src="assets/faces/'+ch.id+'.webp" alt="" loading="lazy" onerror="this.remove();">'; }
 function levelBadge(l){ return l==="official"?'<span class="badge b-official">公式に明記</span>':(l==="video"?'<span class="badge b-video">動画で確認</span>':'<span class="badge b-guess">共通点からの推測</span>'); }
 
@@ -381,12 +385,12 @@ function render(){
     if(!posMatches(ch,curPos)) return;
     if(q){ var hay=(ch.en+" "+ch.ja+" "+ch.nick+" "+ch.story+" "+ch.play+" "+(GROUPS[ch.group]?GROUPS[ch.group].name:"")).toLowerCase(); if(hay.indexOf(q)===-1) return; }
     shown++;
-    var b=document.createElement("button"); b.className="card posframe-"+ch.pos; b.setAttribute("aria-label",ch.en+" の詳細を開く");
-    b.innerHTML=faceHTML(ch)+'<span class="en">'+ch.en+'</span><span class="ja">'+ch.ja+"｜"+ch.nick+'</span><span class="role">'+ch.play+'</span><span class="meta"><span class="poschip pos-'+ch.pos+'">'+posLabel(ch.pos)+'</span><span class="relcount">関係 '+rels(ch.id).length+' 件</span></span>';
+    var b=document.createElement("button"); b.className="card posframe-"+posClass(ch.pos); b.setAttribute("aria-label",ch.en+" の詳細を開く");
+    b.innerHTML=faceHTML(ch)+'<span class="en">'+ch.en+'</span><span class="ja">'+ch.ja+"｜"+ch.nick+'</span><span class="role">'+ch.play+'</span><span class="meta"><span class="poschip pos-'+posClass(ch.pos)+'">'+posLabel(ch.pos)+'</span><span class="relcount">関係 '+rels(ch.id).length+' 件</span></span>';
     b.addEventListener("click",function(){ openDetail(ch.id); });
     grid.appendChild(b);
   });
-  countEl.textContent="全61キャラ中 "+shown+" 人を表示中"+(curPos!=="ALL"?"（"+curPos+"）":"");
+  countEl.textContent="全62キャラ中 "+shown+" 人を表示中"+(curPos!=="ALL"?"（"+curPos+"）":"");
   emptyEl.hidden=shown!==0;
 }
 document.getElementById("q").addEventListener("input",function(e){ curQ=e.target.value; render(); });
@@ -432,14 +436,14 @@ function openDetail(id){
   else{ h+='<ul class="rellist">'; r.forEach(function(x){ var o=byId[x.to]; h+='<li><div class="rhead"><button class="linklike" data-to="'+x.to+'">'+o.en+'（'+posLabel(o.pos)+'）</button><span>'+x.label+'</span>'+levelBadge(x.level)+'</div><p>'+x.note+'</p></li>'; }); h+='</ul>'; }
   h+='<div class="actions"><button class="primary" id="dRelOnly">関係者だけを一覧で見る</button><a href="https://3on3.fsgames.com/character/characters" target="_blank" rel="noopener">公式キャラページで原文を見る</a><a href="https://www.youtube.com/@3on3FreeStyle" target="_blank" rel="noopener">公式YouTubeで動画を探す</a></div>';
   h+='<p style="margin-top:16px"><a class="xlink" href="skills.html">このキャラのスキルはスキル一覧ページで見る →</a></p>';
-  drawer.innerHTML=h; drawer.classList.remove("posframe-PG","posframe-SG","posframe-SF","posframe-PF","posframe-C","posframe-ALLPOS"); drawer.classList.add("posframe-"+ch.pos); drawer.hidden=false; drawer.classList.add("open"); scrim.classList.add("open"); document.body.style.overflow="hidden";
+  drawer.innerHTML=h; drawer.classList.remove("posframe-PG","posframe-SG","posframe-SF","posframe-PF","posframe-C","posframe-ALLPOS","posframe-PG-SG"); drawer.classList.add("posframe-"+posClass(ch.pos)); drawer.hidden=false; drawer.classList.add("open"); scrim.classList.add("open"); document.body.style.overflow="hidden";
   document.getElementById("dClose").addEventListener("click",closeDetail);
   drawer.querySelectorAll("[data-to]").forEach(function(b){ b.addEventListener("click",function(){ openDetail(b.dataset.to); drawer.scrollTop=0; }); });
   document.getElementById("dRelOnly").addEventListener("click",function(){
     closeDetail(); setView("grid"); curPos="ALL"; document.querySelectorAll("#posSeg button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.pos==="ALL"?"true":"false");});
     var ids=[id].concat(r.map(function(x){return x.to;}));
     grid.innerHTML=""; var shown=0;
-    ids.forEach(function(rid){ var c2=byId[rid]; shown++; var b=document.createElement("button"); b.className="card posframe-"+c2.pos; b.innerHTML=faceHTML(c2)+'<span class="en">'+c2.en+'</span><span class="ja">'+c2.ja+"｜"+c2.nick+'</span><span class="role">'+c2.play+'</span><span class="meta"><span class="poschip pos-'+c2.pos+'">'+posLabel(c2.pos)+'</span></span>'; b.addEventListener("click",function(){openDetail(rid);}); grid.appendChild(b); });
+    ids.forEach(function(rid){ var c2=byId[rid]; shown++; var b=document.createElement("button"); b.className="card posframe-"+posClass(c2.pos); b.innerHTML=faceHTML(c2)+'<span class="en">'+c2.en+'</span><span class="ja">'+c2.ja+"｜"+c2.nick+'</span><span class="role">'+c2.play+'</span><span class="meta"><span class="poschip pos-'+posClass(c2.pos)+'">'+posLabel(c2.pos)+'</span></span>'; b.addEventListener("click",function(){openDetail(rid);}); grid.appendChild(b); });
     countEl.textContent=ch.en+" の関係者 "+shown+" 人を表示中（検索欄を触ると全件表示に戻ります）";
     window.scrollTo({top:0,behavior:"smooth"});
   });

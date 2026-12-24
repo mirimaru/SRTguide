@@ -148,9 +148,10 @@
       /* ---------- Rate bar ---------- */
       .ratebar{display:flex;height:52px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:14px 0 6px}
       .ratebar div{display:flex;align-items:center;justify-content:center;font-weight:900;color:#0a0a0a;font-size:15px;min-width:0;text-align:center;padding:0 4px}
-      .ratebar .rb-bronze{background:linear-gradient(180deg,#e0a061,#b5713a);width:70%}
+      .ratebar .rb-bronze{background:linear-gradient(180deg,#e0a061,#b5713a);width:60%}
       .ratebar .rb-silver{background:linear-gradient(180deg,#eef2f7,#b9c2cf);width:25%}
-      .ratebar .rb-gold{background:linear-gradient(180deg,#ffe066,#f0b90b);width:5%;font-size:12px}
+      .ratebar .rb-gold{background:linear-gradient(180deg,#ffe066,#f0b90b);width:10%;font-size:12px}
+      .ratebar .rb-platinum{background:linear-gradient(180deg,#7df3ff,#22e6ff);width:5%;font-size:12px}
       .rate-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-bottom:8px}
       .rate-legend span b{color:#fff}
       .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -248,14 +249,14 @@
     <!-- ============ HERO ============ -->
     <div class="hero">
       <div class="wrap">
-        <span class="patch"><b>PATCH NOTE</b> ver. 1.1.216.1（October 28, 2026）「Pet System Change」</span>
+        <span class="patch"><b>PATCH NOTE</b> ver. 1.1.216.1（October 28, 2026）「Pet System Change」／ ver. 1.1.225.1（December 23, 2026）「Pet System Adjustment」</span>
         <h1>ペットシステム解説<br /><span class="accent">2026-10-28 刷新版</span></h1>
-        <p class="sub">2026年10月28日のアップデートで、3on3 FreeStyle のペットシステムは全面刷新（completely revamped）された。入手（入養）・能力・成長・合成の仕組みと、全51種のペット／全56種のサブ能力を、公式パッチノートと公式の確率・詳細表をもとに整理する。</p>
+        <p class="sub">2026年10月28日のアップデートで、3on3 FreeStyle のペットシステムは全面刷新（completely revamped）された。入手（入養）・能力・成長・合成の仕組みと、全53種のペット／全56種のサブ能力を、公式パッチノートと公式の確率・詳細表をもとに整理する。</p>
         <div class="hero-key">
           <div class="k-title">刷新の要点：発動条件は撤廃、装備するだけで自動発動</div>
           <p>旧仕様では「条件を満たすと発動する」方式だったペットスキルが、<b>装備すると自動発動</b>する方式に変更された。全てのスキル発動条件（Condition）は撤廃され、この変更は <b>10/28 以前に所持していたペットにも適用</b>される。各キャラクターに装備できるペットは従来どおり1体まで。</p>
         </div>
-        <p class="hero-meta">グレードは Bronze / Silver / Gold / Platinum の4段階。出典は公式パッチノート ver. 1.1.216.1 と公式「Pet System Rates &amp; Information」（詳細はページ末尾の出典一覧）。</p>
+        <p class="hero-meta">グレードは Bronze / Silver / Gold / Platinum の4段階。出典は公式パッチノート ver. 1.1.216.1・ver. 1.1.225.1 と公式「Pet System Rates &amp; Information」・公式「Pet System Update」（詳細はページ末尾の出典一覧）。</p>
       </div>
     </div>
 
@@ -267,7 +268,7 @@
           <li><a href="#ability">グレードと能力</a></li>
           <li><a href="#combine">合成</a></li>
           <li><a href="#growth">成長</a></li>
-          <li><a href="#pets">ペット一覧（51種）</a></li>
+          <li><a href="#pets">ペット一覧（53種）</a></li>
           <li><a href="#sub">サブ能力一覧（56種）</a></li>
           <li><a href="#caution">注意点</a></li>
           <li><a href="#sources">出典</a></li>
@@ -335,19 +336,20 @@
         <figure class="shot"><img src="https://3on3-notice.github.io/pet/img/adopt.jpg" alt="公式ガイドのスクリーンショット：ペット養子縁組の画面" loading="lazy" onerror="this.parentNode.style.display='none'" /></figure>
 
         <h3>グレード別排出率</h3>
-        <div class="ratebar" role="img" aria-label="排出率：Bronze 70%、Silver 25%、Gold 5%">
-          <div class="rb-bronze">Bronze 70%</div>
+        <div class="ratebar" role="img" aria-label="排出率：Bronze 60%、Silver 25%、Gold 10%、Platinum 5%">
+          <div class="rb-bronze">Bronze 60%</div>
           <div class="rb-silver">Silver 25%</div>
-          <div class="rb-gold">5%</div>
+          <div class="rb-gold">Gold 10%</div>
+          <div class="rb-platinum">Platinum 5%</div>
         </div>
         <div class="rate-legend">
-          <span><i class="dot" style="background:#c97b3f"></i><b>Bronze</b> 70%（6種・1種あたり 11.667%）</span>
+          <span><i class="dot" style="background:#c97b3f"></i><b>Bronze</b> 60%（6種・1種あたり 10.000%）</span>
           <span><i class="dot" style="background:#cfd6dd"></i><b>Silver</b> 25%（4種・1種あたり 6.250%）</span>
-          <span><i class="dot" style="background:#ffd23f"></i><b>Gold</b> 5%（15種・1種あたり 0.333%）</span>
-          <span><i class="dot" style="background:#22e6ff"></i><b>Platinum</b> 入養不可（26種・合成専用）</span>
+          <span><i class="dot" style="background:#ffd23f"></i><b>Gold</b> 10%（15種・1種あたり 0.667%）</span>
+          <span><i class="dot" style="background:#22e6ff"></i><b>Platinum</b> 5%（28種・1種あたり 0.179%）</span>
         </div>
         <div class="warn">
-          <span class="w-title">Platinum は入養では出ない。</span> 入養で出るのは Bronze / Silver / Gold のみで、<b>Platinum（26種）は合成でのみ入手可能</b>。
+          <span class="w-title">Platinum も入養で出るようになった（5%）。</span> 入養で出るのは Bronze / Silver / Gold / Platinum で、<b>Platinum（28種）は入養・合成の両方で入手可能</b>。
         </div>
 
         <h3>入養コスト</h3>
@@ -385,7 +387,7 @@
             <ul class="tight">
               <li>獲得した時点で内容が決定しており、スロットが解禁されるたびに公開される。</li>
               <li>グレードごとに登場しうるサブ能力のリストが決まっており、リスト内は均等確率。すでに前のスロットで出たサブ能力は重複して出ない（例：20種なら1スロット目は各5%、2スロット目は残り19種が各約5.26%）。</li>
-              <li><b>強化</b>：Gold は Lv.9 で1回、Platinum は Lv.12・Lv.15 で2回、解禁済みサブ能力の中からランダムで1つが強化される。Platinum では同じサブ能力が2回強化されることもある。</li>
+              <li><b>強化</b>：Gold は Lv.9 で1回、Platinum は Lv.12・Lv.15 で2回、解禁済みサブ能力の中からランダムで1つが強化される。Platinum では同じサブ能力が2回強化されることもある。2026年12月23日のアップデートで、Gold の1回目と Platinum の1・2回目の強化値が上がった（詳細は「サブ能力一覧」の強化値を参照）。すでに強化済みのペットにも新しい数値が自動で適用される。</li>
             </ul>
           </div>
         </div>
@@ -410,7 +412,7 @@
       <!-- ============ 合成 ============ -->
       <section id="combine">
         <h2>合成<span class="en">PET COMBINATION</span></h2>
-        <p class="lead">同じグレード同士のペットを合成すると、同グレードまたは1つ上のグレードのペットがランダムで1体手に入る。Platinum を手に入れる唯一の方法がこの合成。</p>
+        <p class="lead">同じグレード同士のペットを合成すると、同グレードまたは1つ上のグレードのペットがランダムで1体手に入る。Platinum の入手方法は合成と入養（5%）の2通り。</p>
         <figure class="shot"><img src="https://3on3-notice.github.io/pet/img/combination.jpg" alt="公式ガイドのスクリーンショット：ペット合成の画面" loading="lazy" onerror="this.parentNode.style.display='none'" /></figure>
         <div class="card">
           <ul class="tight">
@@ -471,7 +473,7 @@
 
       <!-- ============ ペット一覧 ============ -->
       <section id="pets">
-        <h2>ペット一覧<span class="en">ALL PETS — 51</span></h2>
+        <h2>ペット一覧<span class="en">ALL PETS — 53</span></h2>
         <p class="lead">全51種（Platinum 26 / Gold 15 / Silver 4 / Bronze 6）。各ペットの固有能力（Unique Ability）と、Lv.1 値 → 最大レベル時の値を掲載。数値は公式の確率・詳細表の表記どおり。枠の色はグレード色（Bronze＝銅 / Silver＝銀 / Gold＝金 / Platinum＝蛍光シアン）。</p>
         <figure class="shot"><img src="https://3on3-notice.github.io/pet/img/house.jpg" alt="公式ガイドのスクリーンショット：ペットハウス（所持ペット一覧）の画面" loading="lazy" onerror="this.parentNode.style.display='none'" /></figure>
         <div class="filters" role="group" aria-label="グレードで絞り込み">
@@ -495,7 +497,7 @@
         <h2>サブ能力一覧<span class="en">SUB ABILITIES — 56</span></h2>
         <p class="lead">全56種と初期値（Initial Value）、登場するグレード。Silver は全56種、Gold は39種、Platinum は22種が登場する。</p>
         <div id="subGroups"></div>
-        <p class="note">※ サブ能力を「強化」した際に数値がどれだけ上がるかは、公式ページに明記がない（未確認）。</p>
+        <p class="note">※ 2026年12月23日のアップデートで、Platinum の22種のサブ能力の強化値（1回目・2回目）が公式「Pet System Update」で公開された。Gold のみの17種の強化値は未確認。</p>
       </section>
 
       <!-- ============ 注意点 ============ -->
@@ -507,7 +509,8 @@
         <figure class="shot"><img src="https://3on3-notice.github.io/pet/img/events/pet_box_jp.jpg" alt="公式イベントバナー：Platinum Pet Surprise Box" loading="lazy" onerror="this.parentNode.style.display='none'" /></figure>
         <div class="card">
           <ul class="tight">
-            <li>Platinum ペット26種のうち1体が確定で手に入るボックス。</li>
+            <li>Platinum ペット28種のうち1体が確定で手に入るボックス。</li>
+            <li>2026年12月23日〜2027年1月5日にも販売。新ペット Snakey／Sneaky の出現率は7倍。</li>
             <li><b>販売期間は公式ソース間で食い違いがある</b>：公式イベントページは「Oct 28 - Nov 3, 23:59 PST」、公式YouTube概要欄と公式Facebook動画は「Oct 28 – Nov 10, 23:59 PST」。延長された可能性があり、<b>正確な終了日は未確定</b>。</li>
             <li><b>ボックス自体の価格は公式ページに明記なし</b>（未確認）。</li>
           </ul>
@@ -550,7 +553,7 @@
           <ul class="tight" style="margin:0">
             <li>Points での「1回入養」の有無と価格（詳細表には10回入養＝10 Points のみ記載）。</li>
             <li>Platinum Pet Surprise Box の販売価格（公式ページに価格表記なし）。</li>
-            <li>サブ能力を強化した際の具体的な数値上昇幅（「強化される」旨のみで幅は未公開）。</li>
+            <li>サブ能力を強化した際の具体的な数値上昇幅（Platinum の22種は2026年12月23日のアップデートで公開された。Gold のみの17種は未公開）。</li>
             <li>固有能力のレベルごとの上昇カーブ（Lv.1 値と最大レベルの値のみ公開）。</li>
             <li>Platinum Pet Surprise Box の正確な販売終了日（イベントページ：11月3日／YouTube・Facebook：11月10日で不一致）。</li>
             <li>公式Facebook動画の要約では「既存ペットはグレードと見た目を保持し、自動で最大レベルになる」と説明されているが、パッチノート本文にはレベルの自動引き上げの明記がなく「Sub Stats は付与されない」とあるため、この点は動画側の表現として要確認（このページではパッチノート本文を正とした）。</li>
@@ -570,6 +573,8 @@
           <li><span class="s-label">E</span>公式YouTube「3on3 FreeStyle Patch Notes | Pet System Update (Oct 28)」<br /><a href="https://www.youtube.com/watch?v=z-Fux-nU-g4" target="_blank" rel="noopener">https://www.youtube.com/watch?v=z-Fux-nU-g4</a></li>
           <li><span class="s-label">F</span>旧ペットシステム導入時のパッチノート（Pet System Update、2020年2月・PS4版）<br /><a href="https://3on3.fsgames.com/en/news/devnote/ps4/1740" target="_blank" rel="noopener">https://3on3.fsgames.com/en/news/devnote/ps4/1740</a></li>
           <li><span class="s-label">G</span>公式Facebook クイックガイド動画（Pet Quick Guide）<br /><a href="https://www.facebook.com/reel/1662062025310353/" target="_blank" rel="noopener">https://www.facebook.com/reel/1662062025310353/</a></li>
+          <li><span class="s-label">H</span>Patch Note ver. 1.1.225.1 (December 23rd)（公式サイト）<br /><a href="https://3on3.fsgames.com/newNews/devnote/7009/view" target="_blank" rel="noopener">https://3on3.fsgames.com/newNews/devnote/7009/view</a></li>
+          <li><span class="s-label">I</span>Pet System Update（サブ能力の強化値・入養率・新ペット、公式詳細ページ）<br /><a href="https://3on3-notice.github.io/pet/1223/?lang=en" target="_blank" rel="noopener">https://3on3-notice.github.io/pet/1223/?lang=en</a></li>
         </ul>
       </section>
 
@@ -612,7 +617,9 @@
           ["CarroBot","캐로봇","Quick Jumper Success Rate","0.1%","2%"],
           ["Big Man Monocle","빅맨 코치 모노클","Power Rebound Distance","1.5CM","20CM"],
           ["Defense Monocle","수비 코치 모노클","Manual Block Distance","1.5CM","20CM"],
-          ["Shooting Monocle","슈팅 코치 모노클","Shooting Touch Success Rate","0.1%","2%"]
+          ["Shooting Monocle","슈팅 코치 모노클","Shooting Touch Success Rate","0.1%","2%"],
+          ["Snakey","（韓国語名未確認）","Face Up Move Speed","1.2cm/s","13.8cm/s"],
+          ["Sneaky","（韓国語名未確認）","Quick Jumper Success Rate","0.3%","5%"]
         ]},
         gold: { label: "Gold", maxLv: 12, list: [
           ["Peach Lovebird","고사쿠라 모란 앵무","Kill Pass Speed","12CM/S","144CM/S"],
@@ -759,28 +766,28 @@
       // [名前ENG, KOR, 初期値]
       var SUB_GROUPS = [
         { title: "全グレード共通（Silver / Gold / Platinum）", grades: "Silver・Gold・Platinum", list: [
-          ["3 Point Shot","3점 슛","4"],
-          ["3 Point Shot Success Rate","3점 슛 성공률","2%"],
-          ["Open 3 Point Shot Success Rate","노마크 3점 슛 성공률","0.80%"],
-          ["3 Point Shot Defense Resist","3점 슛 수비 저항","0.12%"],
-          ["3 Point Shot Release Speed","3점 슛 모션 빠르기","1%"],
-          ["3 Point Shot Blocking Resist","3점 슛 블록 저항","1.25%"],
-          ["Mid Range Shot Success Rate","중거리 슛 성공률","2.50%"],
-          ["Mid Range Shot Defense Resist","중거리 슛 수비 저항","0.24%"],
-          ["Mid Range Shot Release Speed","중거리 슛 모션 빠르기","1.20%"],
-          ["Mid Range Shot Block Resist","중거리 슛 블록 저항","1.25%"],
-          ["Short Distance Dunk Defense Resist","골밑 덩크 수비 저항","0.45%"],
-          ["Long Distance Dunk Defense Resist","원거리 덩크 수비 저항","0.45%"],
-          ["Long Distance Dunk Speed","원거리 덩크 모션 빠르기","0.60%"],
-          ["Long Distance Dunk Block Resist","원거리 덩크 블록 저항","1.25%"],
-          ["Long Distance Layup Range","원거리 레이업 가능 거리","5Cm"],
-          ["Speed","달리기","4"],
-          ["Rebound","리바운드","4"],
-          ["Steal Success Rate","스틸 성공률","3.50%"],
-          ["Steal Speed","스틸 모션 빠르기","1.75%"],
-          ["Normal Moving Speed","일반 이동 속도","3cm/s"],
-          ["Drive Speed","돌파 모션 빠르기","0.70%"],
-          ["Block Resist Shot Success Rate","블록 저항 슛 성공률","1.20%"]
+          ["3 Point Shot","3점 슛","4","12","25"],
+          ["3 Point Shot Success Rate","3점 슛 성공률","2%","6%","12%"],
+          ["Open 3 Point Shot Success Rate","노마크 3점 슛 성공률","0.80%","2.8%","6%"],
+          ["3 Point Shot Defense Resist","3점 슛 수비 저항","0.12%","0.42%","0.9%"],
+          ["3 Point Shot Release Speed","3점 슛 모션 빠르기","1%","5%","10%"],
+          ["3 Point Shot Blocking Resist","3점 슛 블록 저항","1.25%","3.75%","7.5%"],
+          ["Mid Range Shot Success Rate","중거리 슛 성공률","2.50%","7.5%","15%"],
+          ["Mid Range Shot Defense Resist","중거리 슛 수비 저항","0.24%","0.84%","1.8%"],
+          ["Mid Range Shot Release Speed","중거리 슛 모션 빠르기","1.20%","6%","12%"],
+          ["Mid Range Shot Block Resist","중거리 슛 블록 저항","1.25%","3.75%","7.5%"],
+          ["Short Distance Dunk Defense Resist","골밑 덩크 수비 저항","0.45%","1.35%","2.7%"],
+          ["Long Distance Dunk Defense Resist","원거리 덩크 수비 저항","0.45%","1.35%","2.7%"],
+          ["Long Distance Dunk Speed","원거리 덩크 모션 빠르기","0.60%","3%","6%"],
+          ["Long Distance Dunk Block Resist","원거리 덩크 블록 저항","1.25%","3.75%","7.5%"],
+          ["Long Distance Layup Range","원거리 레이업 가능 거리","5Cm","17.5cm","37.5cm"],
+          ["Speed","달리기","4","12","25"],
+          ["Rebound","리바운드","4","12","25"],
+          ["Steal Success Rate","스틸 성공률","3.50%","10.5%","21%"],
+          ["Steal Speed","스틸 모션 빠르기","1.75%","5.25%","10.5%"],
+          ["Normal Moving Speed","일반 이동 속도","3cm/s","9cm/s","18cm/s"],
+          ["Drive Speed","돌파 모션 빠르기","0.70%","2.45%","5.25%"],
+          ["Block Resist Shot Success Rate","블록 저항 슛 성공률","1.20%","4%","8%"]
         ]},
         { title: "Silver / Gold のみ", grades: "Silver・Gold", list: [
           ["Mid Range Shot","중거리 슛","4"],
@@ -827,11 +834,13 @@
       SUB_GROUPS.forEach(function(group){
         subHtml += '<div class="sub-group"><h3>' + esc(group.title) + ' <span class="cnt">（' + group.list.length + '種）</span></h3>'
           + '<div class="table-scroll"><table class="resp">'
-          + '<thead><tr><th>Sub Ability</th><th>KOR</th><th class="num">初期値</th><th>登場グレード</th></tr></thead><tbody>';
+          + '<thead><tr><th>Sub Ability</th><th>KOR</th><th class="num">初期値</th><th class="num">1回目強化後</th><th class="num">2回目強化後</th><th>登場グレード</th></tr></thead><tbody>';
         group.list.forEach(function(s){
           subHtml += '<tr><th data-label="Sub Ability">' + esc(s[0]) + '</th>'
             + '<td data-label="KOR">' + esc(s[1]) + '</td>'
             + '<td class="num" data-label="初期値"><span class="init">' + esc(s[2]) + '</span></td>'
+            + '<td class="num" data-label="1回目強化後">' + (s[3] ? esc(s[3]) : (group.grades==="Silver" ? "—" : "未確認")) + '</td>'
+            + '<td class="num" data-label="2回目強化後">' + (s[4] ? esc(s[4]) : "—") + '</td>'
             + '<td data-label="登場グレード">' + esc(group.grades) + '</td></tr>';
         });
         subHtml += '</tbody></table></div></div>';
